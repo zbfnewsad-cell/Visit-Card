@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #38bdf8;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1e293b 0, var(--bg) 55%);
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(135deg, #020617, var(--card));
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow:
+        0 22px 45px rgba(15, 23, 42, 0.8),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(129, 140, 248, 0.18), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, #22c55e);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .info-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #020617;
+      flex-shrink: 0;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.65);
+    }
+
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .social-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .social-link {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease,
+                  background 0.15s ease, color 0.15s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: radial-gradient(circle at 30% 30%, #e5e7eb, var(--accent));
+      color: #020617;
+      box-shadow:
+        0 15px 35px rgba(56, 189, 248, 0.6),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note span {
+      opacity: 0.9;
+    }
+
+    .footer-accent {
+      color: var(--accent);
+    }
+
+    @media (min-width: 560px) {
+      .card {
+        padding: 32px 28px 24px;
+      }
+      h1 {
+        font-size: 28px;
+      }
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="card-inner">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Available for contact</span>
+      </div>
+
+      <h1>Let’s keep in touch</h1>
+      <p class="subtitle">Reach out by phone, visit the address, or connect through social platforms.</p>
+
+      <section class="info-grid" aria-label="Contact information">
+        <div class="info-item">
+          <div class="info-icon" aria-hidden="true">👤</div>
+          <div>
+            <div class="info-label">Name</div>
+            <div class="info-value">Your Name Here</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon" aria-hidden="true">📞</div>
+          <div>
+            <div class="info-label">Phone</div>
+            <div class="info-value">
+              <a href="tel:+1234567890" style="color: inherit; text-decoration: none;">
+                +1 (234) 567-890
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-item" style="grid-column: 1 / -1;">
+          <div class="info-icon" aria-hidden="true">📍</div>
+          <div>
+            <div class="info-label">Address</div>
+            <div class="info-value">
+              123 Main Street, City, Country
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="social-row" aria-label="Social media links">
+        <div class="social-label">Find me on social media</div>
+        <div class="social-links">
+          <!-- Replace the href values with your own profile links -->
+          <a class="social-link" href="https://facebook.com/yourprofile" target="_blank" aria-label="Facebook">f</a>
+          <a class="social-link" href="https://twitter.com/yourprofile" target="_blank" aria-label="X / Twitter">X</a>
+          <a class="social-link" href="https://instagram.com/yourprofile" target="_blank" aria-label="Instagram">IG</a>
+          <a class="social-link" href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">in</a>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <span>Prefer email? <span class="footer-accent">your@email.com</span></span>
+        <span>Replies within 1–2 business days.</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
